@@ -3,13 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raqamli Uztoz — Kompyuter savodxonligi kursi va bepul vositalar</title>
+<title>Raqamli Savodxon — Kompyuter savodxonligi kursi va bepul vositalar</title>
 <meta name="description" content="Kompyuter savodxonligini 0 dan oʻrganing: videodarslar, Word va Excel, ish reja, obyektivka va alifbo oʻgirgich kabi bepul vositalar.">
 <meta name="theme-color" content="#1d4ed8">
+<link rel="canonical" href="https://raqamlisavodxon.uz/">
+<meta property="og:url" content="https://raqamlisavodxon.uz/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Raqamli Uztoz — Kompyuter savodxonligi">
+<meta property="og:title" content="Raqamli Savodxon — Kompyuter savodxonligi">
 <meta property="og:description" content="Kompyuter savodxonligini 0 dan oʻrganing va kundalik hujjat ishlarini tezlashtiruvchi bepul vositalardan foydalaning.">
-<link rel="icon" type="image/png" href="logo-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
 <style>
 :root{--primary:#1d4ed8;--dark:#1e3a8a;--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#475569;--border:#e2e8f0;--soft:#eff6ff}
 *{box-sizing:border-box}
@@ -22,8 +24,8 @@ a{color:var(--primary)}
 nav{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 .nav-in{display:flex;justify-content:space-between;align-items:center;height:60px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--dark);text-decoration:none;letter-spacing:-0.01em}
-.logo img{height:38px;width:auto;display:block}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--dark);text-decoration:none}
+.logo b{background:var(--primary);color:#fff;padding:2px 8px;border-radius:6px;font-size:14px}
 .links{display:flex;gap:22px;align-items:center}
 .links a{color:var(--text);text-decoration:none;font-weight:500;font-size:15px}
 .links a:hover{color:var(--primary)}
@@ -36,46 +38,30 @@ nav{background:var(--card);border-bottom:1px solid var(--border);position:sticky
   .links a:last-child{border:0}
 }
 
-/* Ikki ustunli Hero bo'limi */
-.hero{background:linear-gradient(135deg,#f8fafc 0%,#e0ebff 100%);padding:36px 20px 64px;border-bottom:1px solid var(--border)}
-.hero-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:36px}
-.hero-left{flex:1.35;text-align:left}
-.badge{display:inline-block;background:#dbeafe;color:#1e40af;font-weight:700;padding:5px 14px;border-radius:20px;font-size:13px;margin-bottom:14px}
-.hero h1{font-size:clamp(26px,4.5vw,38px);font-weight:800;color:var(--text);line-height:1.22;margin:0 0 14px}
-.hero p{font-size:clamp(15px,2.5vw,17px);color:var(--muted);margin:0 0 22px;max-width:560px}
-.btns{display:flex;gap:12px;justify-content:flex-start;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;text-align:center;transition:all .2s}
+.hero{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:64px 20px 80px;text-align:center}
+.hero-in{max-width:780px;margin:0 auto}
+.badge{display:inline-block;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:20px;font-size:14px;margin-bottom:18px}
+.hero h1{font-size:clamp(28px,6vw,42px);line-height:1.2;margin:0 0 16px}
+.hero p{font-size:clamp(16px,3.5vw,19px);opacity:.92;margin:0 0 28px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;text-align:center}
+.btn-white{background:#fff;color:var(--dark)}
+.btn-line{border-color:rgba(255,255,255,.55);color:#fff}
 .btn-blue{background:var(--primary);color:#fff}
 .btn-blue:hover{background:var(--dark)}
-.btn-outline{background:#fff;color:var(--text);border-color:#cbd5e1}
-.btn-outline:hover{background:#f1f5f9;border-color:#94a3b8}
 .btn-off{background:#e2e8f0;color:#64748b;pointer-events:none}
 
-.hero-right{flex:0.65;display:flex;justify-content:center}
-.logo-card{background:#fff;padding:24px 30px;border-radius:22px;border:1px solid var(--border);box-shadow:0 12px 30px rgba(29,78,216,.08);display:flex;align-items:center;justify-content:center}
-.logo-card img{width:205px;max-width:100%;height:auto;display:block}
-
-@media (max-width:780px){
-  .hero{padding:28px 20px 56px}
-  .hero-in{flex-direction:column-reverse;text-align:center;gap:22px}
-  .hero-left{text-align:center}
-  .hero p{margin-left:auto;margin-right:auto}
-  .btns{justify-content:center}
-  .logo-card{padding:18px 24px}
-  .logo-card img{width:155px}
-}
-
-.strip{max-width:1000px;margin:-30px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.strip div{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.strip{max-width:1000px;margin:-36px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.strip div{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.05)}
 .strip strong{display:block;color:var(--primary);font-size:18px}
 .strip span{color:var(--muted);font-size:14px}
 
-section.sec{max-width:1100px;margin:34px auto 0;padding:0 20px}
-.head{text-align:center;max-width:640px;margin:0 auto 18px}
+section.sec{max-width:1100px;margin:64px auto 0;padding:0 20px}
+.head{text-align:center;max-width:640px;margin:0 auto 30px}
 .head h2{font-size:clamp(24px,5vw,30px);margin:0 0 8px;color:var(--dark)}
 .head p{margin:0;color:var(--muted)}
 
-.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
 .tags span{background:#fff;border:1px solid var(--border);padding:7px 14px;border-radius:20px;font-size:14px;font-weight:600;color:#334155}
 .syl{max-width:800px;margin:0 auto;display:grid;gap:10px}
 details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px}
@@ -112,6 +98,8 @@ details ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
 .contact p{color:var(--muted);margin:0 0 18px}
 .contact .row{margin-top:14px;color:var(--muted)}
 
+.extra{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.extra a{padding:10px 16px;border:1px solid var(--border);border-radius:10px;text-decoration:none;font-weight:600;background:#fff}
 footer{background:#0f172a;color:#94a3b8;padding:36px 20px;margin-top:70px;text-align:center;font-size:14px}
 footer a{color:#7dd3fc}
 </style>
@@ -120,7 +108,7 @@ footer a{color:#7dd3fc}
 
 <nav>
   <div class="wrap nav-in">
-    <a href="#" class="logo"><img src="logo-icon.png" alt="Raqamli Uztoz logotipi"><span id="brand">Raqamli Uztoz</span></a>
+    <a href="#" class="logo"><b>RS</b><span id="brand">Raqamli Savodxon</span></a>
     <button class="burger" id="burger" aria-label="Menyuni ochish" aria-expanded="false">☰</button>
     <div class="links" id="links">
       <a href="#dastur">Oʻquv dasturi</a>
@@ -133,19 +121,12 @@ footer a{color:#7dd3fc}
 
 <header class="hero">
   <div class="hero-in">
-    <div class="hero-left">
-      <div class="badge" id="badge">Rasmiy Telegram kanal: @raqamli_uztoz</div>
-      <h1>Kompyuter savodxonligini 0 dan amaliy va oson oʻrganing</h1>
-      <p>Klaviatura, Word, Excel, PDF va internet bilan ishlashni videodarslar orqali oʻrganing. Kundalik hujjat ishlari uchun bepul vositalar ham shu yerda.</p>
-      <div class="btns">
-        <a class="btn btn-blue" id="heroTg" href="https://t.me/raqamli_uztoz" target="_blank" rel="noopener">Telegram kanalga oʻtish</a>
-        <a class="btn btn-outline" href="#vositalar">Bepul vositalar</a>
-      </div>
-    </div>
-    <div class="hero-right">
-      <div class="logo-card">
-        <img src="logo.png" alt="Raqamli Uztoz">
-      </div>
+    <div class="badge" id="badge"></div>
+    <h1>Kompyuter savodxonligini 0 dan amaliy va oson oʻrganing</h1>
+    <p>Klaviatura, Word, Excel, PDF va internet bilan ishlashni videodarslar orqali oʻrganing. Kundalik hujjat ishlari uchun bepul vositalar ham shu yerda.</p>
+    <div class="btns">
+      <a class="btn btn-white" id="heroTg" target="_blank" rel="noopener">Telegram kanalga oʻtish</a>
+      <a class="btn btn-line" href="#vositalar">Bepul vositalar</a>
     </div>
   </div>
 </header>
@@ -233,27 +214,9 @@ footer a{color:#7dd3fc}
         <li>✓ Bilimni tekshirish testlari</li>
         <li>✓ Ustoz bilan savol-javob</li>
       </ul>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Toʻlov va kirish tartibi admin bilan Telegramda kelishiladi.</p>
       <a class="btn btn-blue" id="proBtn" href="#boglanish">Savol berish</a>
     </div>
-  </div>
-</section>
-
-<section class="sec" id="tolov" hidden>
-  <div class="head"><h2>Toʻlov tartibi</h2></div>
-  <div class="pay">
-    <ol>
-      <li>Kurs narxini quyidagi kartaga oʻtkazing.</li>
-      <li>Toʻlov chekini (skrinshot) Telegramda ustozga yuboring.</li>
-      <li>Toʻlov tekshirilgach, sizga yopiq kanal havolasi yuboriladi va videodarslar ochiladi.</li>
-    </ol>
-    <div class="cardbox">
-      <div>
-        <strong id="cardNum"></strong>
-        <small id="cardOwner"></small>
-      </div>
-      <button class="copy" id="copyBtn" type="button">Nusxa olish</button>
-    </div>
-    <a class="btn btn-blue" id="sendCheck" target="_blank" rel="noopener" style="display:block">Chekni Telegramga yuborish</a>
   </div>
 </section>
 
@@ -262,6 +225,7 @@ footer a{color:#7dd3fc}
   <div class="contact">
     <p>Savol yoki taklifingiz boʻlsa, Telegramda yozing. Yangiliklar va foydali qoʻllanmalar kanalimizda.</p>
     <a class="btn btn-blue" id="writeTg" target="_blank" rel="noopener">Telegramda yozish</a>
+    <div class="extra" id="extra"></div>
     <div class="row" id="phoneRow" hidden>Telefon: <a id="phoneLink"></a></div>
   </div>
 </section>
@@ -271,111 +235,48 @@ footer a{color:#7dd3fc}
   <p>© <span id="year"></span> Barcha huquqlar himoyalangan.</p>
 </footer>
 
+<script src="sozlamalar.js"></script>
 <script>
-const DEFAULT_CONFIG = {
-  brand: "Raqamli Uztoz",
-  channelUser: "@raqamli_uztoz",
-  channelUrl: "https://t.me/raqamli_uztoz",
-  adminTelegram: "",
-  phone: "",
-  courseOpen: false,
-  price: "",
-  card: "",
-  cardOwner: "",
-  tools: [
-    { title: "eMaktab ish reja formatlagich", desc: "eMaktab ish rejasini A4 ga moslaydi va chap tomondan pereplyot uchun 2,5 sm joy qoldiradi.", link: "eMaktab_Ish_Reja_Mukammal.html", ready: true },
-    { title: "Obyektivka generatori", desc: "A4 formatdagi obyektivkani toʻldirish, chop etish va yuklab olish.", link: "obektivka.html", ready: true },
-    { title: "Yangi oʻzbek alifbosiga oʻgirgich", desc: "Matnni Ö, Ğ, Ş, Ç harflari asosidagi yangi alifboga oʻtkazadi.", link: "alifbo-ogirgich.html", ready: true },
-    { title: "Kompyuter savodxonligi testi", desc: "Klaviatura, Word va Excel boʻyicha bilimni tekshiruvchi test.", link: "test.html", ready: false }
-  ]
-};
+if (!window.SITE) { document.body.insertAdjacentHTML("afterbegin", "<p style=\"padding:16px;background:#fee2e2\">sozlamalar.js yuklanmadi. Faylni GitHub repoga yuklang.</p>"); throw new Error("sozlamalar.js yoʻq"); }
 
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C = window.SITE;
+const adminUrl = C.adminTelegram ? "https://t.me/" + C.adminTelegram.replace(/^@/, "") : C.channelUrl;
 
-function applyConfig(rawConfig) {
-  const C = Object.assign({}, DEFAULT_CONFIG, (rawConfig && typeof rawConfig === "object") ? rawConfig : {});
-  const rawBrand = String(C.brand || "").trim();
-  C.brand = (!rawBrand || rawBrand.toLowerCase() === "raqamli ustoz") ? "Raqamli Uztoz" : rawBrand;
-  const rawUser = String(C.channelUser || "").trim();
-  C.channelUser = (!rawUser || rawUser === "@raqamli_ustoz_uz") ? "@raqamli_uztoz" : rawUser;
-  const rawUrl = String(C.channelUrl || "").trim();
-  C.channelUrl = (!rawUrl || rawUrl.includes("raqamli_ustoz_uz")) ? "https://t.me/raqamli_uztoz" : rawUrl;
-  C.adminTelegram = String(C.adminTelegram || "").trim().replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, "");
-  C.phone = String(C.phone || "").trim();
-  C.courseOpen = Boolean(C.courseOpen);
-  C.price = String(C.price || "").trim();
-  C.card = String(C.card || "").trim();
-  C.cardOwner = String(C.cardOwner || "").trim();
-  C.tools = Array.isArray(C.tools) && C.tools.length ? C.tools : DEFAULT_CONFIG.tools;
+document.title = C.brand + " — Kompyuter savodxonligi kursi va bepul vositalar";
+$("brand").textContent = C.brand;
+$("fBrand").textContent = C.brand;
+$("badge").textContent = "Rasmiy Telegram kanal: " + C.channelUser;
+["heroTg", "freeTg", "fTg"].forEach(id => { $(id).href = C.channelUrl; });
+$("fTg").textContent = C.channelUser;
+$("writeTg").href = adminUrl;
+$("year").textContent = new Date().getFullYear();
 
-  const adminUrl = C.adminTelegram ? "https://t.me/" + C.adminTelegram : C.channelUrl;
-
-  document.title = C.brand + " — Kompyuter savodxonligi kursi va bepul vositalar";
-  $("brand").textContent = C.brand;
-  $("fBrand").textContent = C.brand;
-  $("badge").textContent = "Rasmiy Telegram kanal: " + C.channelUser;
-  ["heroTg", "freeTg", "fTg"].forEach(id => { $(id).href = C.channelUrl; });
-  $("fTg").textContent = C.channelUser;
-  $("writeTg").href = adminUrl;
-  $("year").textContent = new Date().getFullYear();
-
-  if (C.phone) {
-    $("phoneLink").textContent = C.phone;
-    $("phoneLink").href = "tel:" + C.phone.replace(/[^\d+]/g, "");
-    $("phoneRow").hidden = false;
-  } else {
-    $("phoneRow").hidden = true;
-  }
-
-  $("tools").innerHTML = C.tools.map(t => {
-    const ready = Boolean(t.ready);
-    const title = esc(t.title || "");
-    const desc = esc(t.desc || "");
-    const link = esc(t.link || "#");
-    return `
-      <div class="card">
-        <div>
-          <span class="tag ${ready ? "" : "wait"}">${ready ? "Tayyor" : "Tayyorlanmoqda"}</span>
-          <h3>${title}</h3>
-          <p>${desc}</p>
-        </div>
-        ${ready ? `<a class="btn btn-blue" href="${link}">Vositani ochish</a>` : `<span class="btn btn-off">Tez kunda</span>`}
-      </div>`;
-  }).join("");
-
-  const hasPayment = Boolean(C.courseOpen && C.price && C.card && C.adminTelegram);
-  $("price").textContent = (C.courseOpen && C.price) ? C.price : "Tez kunda";
-
-  if (hasPayment) {
-    $("cardNum").textContent = C.card;
-    $("cardOwner").textContent = C.cardOwner;
-    $("sendCheck").href = adminUrl;
-    $("tolov").hidden = false;
-    $("proBtn").textContent = "Toʻlov tartibi";
-    $("proBtn").href = "#tolov";
-    $("proBtn").removeAttribute("target");
-    $("proBtn").removeAttribute("rel");
-    $("copyBtn").onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(C.card.replace(/\s/g, ""));
-        $("copyBtn").textContent = "Nusxalandi";
-      } catch (e) {
-        $("copyBtn").textContent = "Qoʻlda nusxalang";
-      }
-      setTimeout(() => { $("copyBtn").textContent = "Nusxa olish"; }, 2000);
-    };
-  } else {
-    $("tolov").hidden = true;
-    $("proBtn").textContent = C.courseOpen ? "Kurs haqida yozish" : "Savol berish";
-    $("proBtn").href = adminUrl;
-    $("proBtn").target = "_blank";
-    $("proBtn").rel = "noopener";
-  }
+if (C.phone) {
+  $("phoneLink").textContent = C.phone;
+  $("phoneLink").href = "tel:" + C.phone.replace(/[^\d+]/g, "");
+  $("phoneRow").hidden = false;
 }
 
-applyConfig(DEFAULT_CONFIG);
+$("tools").innerHTML = C.tools.map(t => `
+  <div class="card">
+    <div>
+      <span class="tag ${t.ready ? "" : "wait"}">${t.ready ? "Tayyor" : "Tayyorlanmoqda"}</span>
+      <h3>${esc(t.title)}</h3>
+      <p>${esc(t.desc)}</p>
+    </div>
+    ${t.ready ? `<a class="btn btn-blue" href="${esc(t.link)}">Vositani ochish</a>` : `<span class="btn btn-off">Tez kunda</span>`}
+  </div>`).join("");
 
+$("proBtn").href = adminUrl;
+$("proBtn").target = "_blank";
+$("proBtn").rel = "noopener";
+if (C.price) { $("price").textContent = C.price; $("proBtn").textContent = "Kursga yozilish"; }
+const safeUrl = u => /^(https?:\/\/|tel:|mailto:)/i.test(u) ? u : "#";
+$("extra").innerHTML = (C.links || []).map(l => `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.title)}</a>`).join("");
+
+// Telefon menyusi
 const burger = $("burger"), links = $("links");
 burger.onclick = () => {
   const open = links.classList.toggle("open");
@@ -389,36 +290,6 @@ links.addEventListener("click", e => {
     burger.textContent = "☰";
   }
 });
-</script>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAwwrSG6JbcxS4d-ySjsTOYttVcF-EeM6M",
-  authDomain: "raqamli-uztoz.firebaseapp.com",
-  projectId: "raqamli-uztoz",
-  storageBucket: "raqamli-uztoz.firebasestorage.app",
-  messagingSenderId: "725421542796",
-  appId: "1:725421542796:web:64e0b9db0c141b84dbdaa9",
-  measurementId: "G-Z8MZV055DH"
-};
-
-async function loadRemoteConfig() {
-  try {
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const snap = await getDoc(doc(db, "settings", "siteConfig"));
-    if (snap.exists() && typeof applyConfig === "function") {
-      applyConfig(snap.data());
-    }
-  } catch (err) {
-    console.warn("Firestore sozlamalarini o‘qishda xato:", err);
-  }
-}
-
-loadRemoteConfig();
 </script>
 </body>
 </html>
