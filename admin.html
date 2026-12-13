@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="rasm/favicon.png">
 <meta name="robots" content="noindex, nofollow">
-<title>Sayt sozlamalari — Raqamli Ustoz</title>
+<title>Sayt sozlamalari — Raqamli Savodxon</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:16px;font-family:'Segoe UI',system-ui,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.5}
@@ -14,7 +15,7 @@ h1{font-size:24px;margin:8px 0}
 h2{font-size:18px;margin:0 0 12px;color:#1e3a8a}
 section{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin-bottom:16px}
 label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
-input[type=text],input[type=email],input[type=password],textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:16px}
+input[type=text],textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:16px}
 textarea{resize:vertical}
 .hint{font-size:13px;color:#64748b;margin:4px 0 0}
 .muted{color:#64748b;font-size:14px}
@@ -29,8 +30,6 @@ button.main{background:#1d4ed8;color:#fff}
 .warn{background:#fef3c7;color:#92400e}
 .err{background:#fee2e2;color:#991b1b}
 .ok{background:#dcfce7;color:#166534}
-.hidden{display:none !important}
-.top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 #out{font-family:ui-monospace,Consolas,monospace;font-size:13px;height:260px}
 ol{padding-left:20px}
 :focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
@@ -40,186 +39,72 @@ ol{padding-left:20px}
 <div class="wrap">
   <a href="index.html">← Saytga qaytish</a>
   <h1>Sayt sozlamalari</h1>
+  <p class="box warn">Bu sahifa saytni oʻzi oʻzgartirmaydi. U faqat tayyor <b>sozlamalar.js</b> kodini yaratadi, oʻzgarish esa siz uni GitHub'da almashtirganingizdan keyin kuchga kiradi. GitHub'ga faqat siz kira olasiz. Sahifa qidiruvda chiqmaydi, lekin manzilni bilgan odam ochishi mumkin, shuning uchun <b>bu yerga parol, karta raqami va yopiq kanal havolasini yozmang</b>.</p>
 
-  <!-- Firebase login oynasi -->
-  <section id="loginSection">
-    <h2>Admin kirish (Firebase)</h2>
-    <p class="muted">Sozlamalarni ko‘rish va Firestore bazasiga saqlash uchun admin email va parolingizni kiriting.</p>
-    <label for="loginEmail">Email</label>
-    <input type="email" id="loginEmail" autocomplete="username" placeholder="admin@example.com">
-    <label for="loginPassword">Parol</label>
-    <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Parol">
-    <div class="ctl" style="margin-top:12px">
-      <button type="button" class="main" id="loginBtn">Kirish</button>
-    </div>
-    <p id="loginMsg" class="muted" style="margin-top:10px"></p>
+  <section>
+    <h2>1. Asosiy maʼlumotlar</h2>
+    <label for="brand">Sayt nomi</label><input type="text" id="brand">
+    <label for="channelUser">Telegram kanal nomi</label><input type="text" id="channelUser" placeholder="@raqamli_savodxon">
+    <label for="channelUrl">Telegram kanal havolasi</label><input type="text" id="channelUrl" placeholder="https://t.me/raqamli_savodxon">
+    <label for="adminTelegram">Ustoz (admin) Telegram nomi</label><input type="text" id="adminTelegram" placeholder="Samijon_Official">
+    <p class="hint">Kursga yozilmoqchi boʻlganlar shu odamga yozadi. @ belgisiz yozing.</p>
+    <label for="phone">Telefon (ixtiyoriy)</label><input type="text" id="phone" placeholder="+998901234567">
+    <p class="hint">Boʻsh qoldirsangiz, saytda koʻrsatilmaydi.</p>
   </section>
 
-  <!-- Asosiy admin panel (faqat kirgan admin uchun) -->
-  <div id="adminPanel" class="hidden">
-    <div class="top-bar">
-      <span class="muted">Kirilgan: <strong id="authUserEmail"></strong></span>
-      <button type="button" id="logoutBtn">Chiqish</button>
+  <section>
+    <h2>2. Kurs</h2>
+    <label class="check"><input type="checkbox" id="courseOpen"> Kursga yozilish ochiq</label>
+    <p class="hint">Kursga yozilish tugmasi ishlashi uchun bu belgi yoqilgan va narx yozilgan boʻlishi kerak. Aks holda saytda "Tez kunda" turadi va odamlar kanalga yoʻnaltiriladi.</p>
+    <label for="price">Kurs narxi</label><input type="text" id="price" placeholder="299 000 soʻm">
+  </section>
+
+  <section>
+    <h2>3. Qoʻshimcha havolalar</h2>
+    <p class="muted">Instagram, YouTube va boshqa sahifalar. "Bogʻlanish" boʻlimida koʻrinadi.</p>
+    <div id="links"></div>
+    <button type="button" data-act="add-l">+ Havola qoʻshish</button>
+  </section>
+
+  <section>
+    <h2>4. Vositalar</h2>
+    <p class="muted">Tartibni ↑ ↓ bilan oʻzgartiring. Fayl GitHub'da yuklangan boʻlsa, "Tayyor" belgisini qoʻying.</p>
+    <div id="tools"></div>
+    <button type="button" data-act="add-t">+ Vosita qoʻshish</button>
+  </section>
+
+  <section>
+    <h2>5. Tayyor kod</h2>
+    <div id="msgs"></div>
+    <textarea id="out" readonly aria-label="Tayyor sozlamalar.js kodi"></textarea>
+    <div class="ctl" style="margin-top:10px">
+      <button type="button" class="main" id="copy">Nusxalash</button>
+      <button type="button" id="download">sozlamalar.js ni yuklab olish</button>
     </div>
-
-    <p class="box warn">Bu sahifa sozlamalarni to‘g‘ridan-to‘g‘ri <b>Firestore</b> bazasiga saqlaydi (barcha foydalanuvchilarda ko‘rinadi) va xohlasangiz <b>sozlamalar.js</b> kodini ham yaratib beradi. Bu yerga parol yoki karta raqamini yozmang.</p>
-
-    <section>
-      <h2>1. Asosiy maʼlumotlar</h2>
-      <label for="brand">Sayt nomi</label><input type="text" id="brand">
-      <label for="channelUser">Telegram kanal nomi</label><input type="text" id="channelUser" placeholder="@raqamli_ustoz_uz">
-      <label for="channelUrl">Telegram kanal havolasi</label><input type="text" id="channelUrl" placeholder="https://t.me/raqamli_ustoz_uz">
-      <label for="adminTelegram">Ustoz (admin) Telegram nomi</label><input type="text" id="adminTelegram" placeholder="Samijon_Official">
-      <p class="hint">Kursga yozilmoqchi boʻlganlar shu odamga yozadi. @ belgisiz yozing.</p>
-      <label for="phone">Telefon (ixtiyoriy)</label><input type="text" id="phone" placeholder="+998901234567">
-      <p class="hint">Boʻsh qoldirsangiz, saytda koʻrsatilmaydi.</p>
-    </section>
-
-    <section>
-      <h2>2. Kurs va videodarslar</h2>
-      <label class="check"><input type="checkbox" id="courseOpen"> Kursga yozilish / videodarslar ochiq</label>
-      <p class="hint">Oʻchiq boʻlsa, saytda "Tez kunda" turadi va odamlar kanalga obuna boʻlishga yoʻnaltiriladi.</p>
-      <label for="price">Kurs narxi</label><input type="text" id="price" placeholder="299 000 soʻm">
-    </section>
-
-    <section>
-      <h2>3. Qoʻshimcha havolalar</h2>
-      <p class="muted">Instagram, YouTube va boshqa sahifalar.</p>
-      <div id="links"></div>
-      <button type="button" data-act="add-l">+ Havola qoʻshish</button>
-    </section>
-
-    <section>
-      <h2>4. Vositalar</h2>
-      <p class="muted">Tartibni ↑ ↓ bilan oʻzgartiring. Fayl yuklangan boʻlsa, "Tayyor" belgisini qoʻying.</p>
-      <div id="tools"></div>
-      <button type="button" data-act="add-t">+ Vosita qoʻshish</button>
-    </section>
-
-    <section>
-      <h2>5. Bazaga saqlash va tayyor kod</h2>
-      <div id="msgs"></div>
-      <div class="ctl" style="margin-bottom:12px">
-        <button type="button" class="main" id="saveFirestoreBtn">Firestore’ga saqlash</button>
-        <button type="button" id="reloadFirestoreBtn">Bazadan qayta yuklash</button>
-      </div>
-      <p id="fsStatus" class="muted"></p>
-
-      <textarea id="out" readonly aria-label="Tayyor sozlamalar.js kodi"></textarea>
-      <div class="ctl" style="margin-top:10px">
-        <button type="button" id="copy">Nusxalash</button>
-        <button type="button" id="download">sozlamalar.js ni yuklab olish</button>
-      </div>
-      <ol>
-        <li><b>Firestore’ga saqlash</b> tugmasini bossangiz, o‘zgarishlar saytda darhol kuchga kiradi.</li>
-        <li>Xohlasangiz, pastdagi kodni nusxalab GitHub’dagi <b>sozlamalar.js</b> faylini ham yangilashingiz mumkin.</li>
-      </ol>
-    </section>
-  </div>
+    <ol>
+      <li>GitHub'da <b>sozlamalar.js</b> faylini oching va qalam belgisini (Edit) bosing.</li>
+      <li>Ichidagi hamma narsani oʻchirib, nusxalangan kodni qoʻying.</li>
+      <li><b>Commit changes</b> ni bosing va 1–2 daqiqadan keyin saytni yangilang.</li>
+    </ol>
+  </section>
 </div>
 
 <script src="sozlamalar.js"></script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAwwrSG6JbcxS4d-ySjsTOYttVcF-EeM6M",
-  authDomain: "raqamli-uztoz.firebaseapp.com",
-  projectId: "raqamli-uztoz",
-  storageBucket: "raqamli-uztoz.firebasestorage.app",
-  messagingSenderId: "725421542796",
-  appId: "1:725421542796:web:64e0b9db0c141b84dbdaa9",
-  measurementId: "G-Z8MZV055DH"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const settingsDocRef = doc(db, "settings", "siteConfig");
-
+<script>
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
-  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-}[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DEF = { brand: "Raqamli Savodxon", channelUser: "@raqamli_savodxon", channelUrl: "https://t.me/raqamli_savodxon", adminTelegram: "", phone: "", courseOpen: false, price: "", links: [], tools: [] };
+const loaded = (typeof window.SITE !== "undefined") ? JSON.parse(JSON.stringify(window.SITE)) : {};
+const S = Object.assign({}, DEF, loaded);
+S.links = (S.links || []).map(l => ({ title: String(l.title || ""), url: String(l.url || "") }));
+S.tools = (S.tools || []).map(t => ({ title: String(t.title || ""), desc: String(t.desc || ""), link: String(t.link || ""), ready: !!t.ready }));
 
-const DEF = {
-  brand: "Raqamli Ustoz",
-  channelUser: "@raqamli_ustoz_uz",
-  channelUrl: "https://t.me/raqamli_ustoz_uz",
-  adminTelegram: "",
-  phone: "",
-  courseOpen: false,
-  price: "",
-  links: [],
-  tools: []
-};
-
-function normalizeState(raw) {
-  const src = (raw && typeof raw === "object") ? raw : {};
-  const merged = Object.assign({}, DEF, src);
-  merged.brand = String(merged.brand || "");
-  merged.channelUser = String(merged.channelUser || "");
-  merged.channelUrl = String(merged.channelUrl || "");
-  merged.adminTelegram = String(merged.adminTelegram || "");
-  merged.phone = String(merged.phone || "");
-  merged.courseOpen = Boolean(merged.courseOpen);
-  merged.price = String(merged.price || "");
-  merged.links = Array.isArray(merged.links)
-    ? merged.links.map(l => ({ title: String(l?.title || ""), url: String(l?.url || "") }))
-    : [];
-  merged.tools = Array.isArray(merged.tools)
-    ? merged.tools.map(t => ({
-        title: String(t?.title || ""),
-        desc: String(t?.desc || ""),
-        link: String(t?.link || ""),
-        ready: Boolean(t?.ready)
-      }))
-    : [];
-  return merged;
-}
-
-const initialSource = (typeof CONFIG !== "undefined") ? JSON.parse(JSON.stringify(CONFIG)) : {};
-let S = normalizeState(initialSource);
-
-function syncInputsFromState() {
-  ["brand", "channelUser", "channelUrl", "adminTelegram", "phone", "price"].forEach(k => {
-    $(k).value = S[k] || "";
-  });
-  $("courseOpen").checked = Boolean(S.courseOpen);
-  render();
-  gen();
-}
-
-function getCleanConfig() {
-  return {
-    brand: S.brand.trim(),
-    channelUser: S.channelUser.trim(),
-    channelUrl: S.channelUrl.trim(),
-    adminTelegram: S.adminTelegram.trim().replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, ""),
-    phone: S.phone.trim(),
-    courseOpen: Boolean(S.courseOpen),
-    price: S.price.trim(),
-    links: S.links.map(l => ({ title: l.title.trim(), url: l.url.trim() })).filter(l => l.title && l.url),
-    tools: S.tools.map(t => ({
-      title: t.title.trim(),
-      desc: t.desc.trim(),
-      link: t.link.trim(),
-      ready: Boolean(t.ready)
-    })).filter(t => t.title)
-  };
-}
+["brand", "channelUser", "channelUrl", "adminTelegram", "phone", "price"].forEach(k => {
+  $(k).value = S[k] || "";
+  $(k).addEventListener("input", () => { S[k] = $(k).value; gen(); });
+});
+$("courseOpen").checked = !!S.courseOpen;
+$("courseOpen").addEventListener("input", () => { S.courseOpen = $("courseOpen").checked; gen(); });
 
 function render() {
   $("links").innerHTML = S.links.map((l, i) => `
@@ -228,7 +113,6 @@ function render() {
       <input type="text" data-l="${i}" data-k="url" value="${esc(l.url)}" placeholder="https://instagram.com/..." aria-label="Havola manzili">
       <div class="ctl"><button type="button" data-act="del-l" data-i="${i}">Oʻchirish</button></div>
     </div>`).join("") || '<p class="muted">Hozircha havola yoʻq.</p>';
-
   $("tools").innerHTML = S.tools.map((t, i) => `
     <div class="item">
       <input type="text" data-t="${i}" data-k="title" value="${esc(t.title)}" placeholder="Vosita nomi" aria-label="Vosita nomi">
@@ -242,56 +126,6 @@ function render() {
       </div>
     </div>`).join("") || '<p class="muted">Hozircha vosita yoʻq.</p>';
 }
-
-function gen() {
-  const c = getCleanConfig();
-  $("out").value = "// Sayt sozlamalari.\nconst CONFIG = " + JSON.stringify(c, null, 2) + ";\n";
-
-  const issues = [];
-  if (c.adminTelegram && !/^[A-Za-z0-9_]{5,32}$/.test(c.adminTelegram)) {
-    issues.push("Ustoz Telegram nomi notoʻgʻri koʻrinadi (faqat lotin harf, raqam va _ boʻlishi kerak).");
-  }
-  if (!c.adminTelegram) {
-    issues.push("Ustoz Telegram nomi yozilmagan, tugmalar kanalga olib boradi.");
-  }
-  if (c.courseOpen && !c.price) {
-    issues.push("Kurs ochiq, lekin narx yozilmagan.");
-  }
-  c.links.filter(l => !/^https?:\/\//i.test(l.url)).forEach(l => {
-    issues.push(`"${l.title}" havolasi https:// bilan boshlanishi kerak.`);
-  });
-  c.tools.filter(t => t.ready && !t.link).forEach(t => {
-    issues.push(`"${t.title}" tayyor deb belgilangan, lekin fayl nomi yozilmagan.`);
-  });
-  c.tools.filter(t => t.ready && t.link && !/^(https?:\/\/|[\w\-.]+\.html$)/i.test(t.link)).forEach(t => {
-    issues.push(`"${t.title}" fayl nomi .html bilan tugashi yoki https:// bilan boshlanishi kerak.`);
-  });
-
-  $("msgs").innerHTML = issues.length
-    ? `<div class="box err"><b>Tekshiring:</b><ul style="margin:6px 0 0;padding-left:18px">${issues.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`
-    : '<div class="box ok">Hammasi joyida, Firestore’ga saqlashingiz yoki kodni nusxalashingiz mumkin.</div>';
-}
-
-async function loadFromFirestore() {
-  try {
-    $("fsStatus").textContent = "Bazadan yuklanmoqda...";
-    const snap = await getDoc(settingsDocRef);
-    if (snap.exists()) {
-      S = normalizeState(Object.assign({}, S, snap.data()));
-      syncInputsFromState();
-      $("fsStatus").textContent = "Sozlamalar Firestore’dan yuklandi.";
-    } else {
-      $("fsStatus").textContent = "Bazadagi hujjat hali bo‘sh — «Firestore’ga saqlash» tugmasini bosing.";
-    }
-  } catch (err) {
-    $("fsStatus").textContent = "O‘qishda xato: " + err.message;
-  }
-}
-
-["brand", "channelUser", "channelUrl", "adminTelegram", "phone", "price"].forEach(k => {
-  $(k).addEventListener("input", () => { S[k] = $(k).value; gen(); });
-});
-$("courseOpen").addEventListener("input", () => { S.courseOpen = $("courseOpen").checked; gen(); });
 
 document.addEventListener("input", e => {
   const t = e.target;
@@ -317,41 +151,31 @@ document.addEventListener("click", e => {
   gen();
 });
 
-$("loginBtn").addEventListener("click", async () => {
-  const email = $("loginEmail").value.trim();
-  const pass = $("loginPassword").value;
-  if (!email || !pass) {
-    $("loginMsg").textContent = "Email va parolni kiriting.";
-    return;
-  }
-  try {
-    $("loginMsg").textContent = "Tekshirilmoqda...";
-    await signInWithEmailAndPassword(auth, email, pass);
-    $("loginPassword").value = "";
-    $("loginMsg").textContent = "";
-  } catch {
-    $("loginMsg").textContent = "Kirish amalga oshmadi. Email yoki parolni tekshiring.";
-  }
-});
+function gen() {
+  const c = {
+    brand: S.brand.trim(),
+    channelUser: S.channelUser.trim(),
+    channelUrl: S.channelUrl.trim(),
+    adminTelegram: S.adminTelegram.trim().replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, ""),
+    phone: S.phone.trim(),
+    courseOpen: !!S.courseOpen,
+    price: S.price.trim(),
+    links: S.links.map(l => ({ title: l.title.trim(), url: l.url.trim() })).filter(l => l.title && l.url),
+    tools: S.tools.map(t => ({ title: t.title.trim(), desc: t.desc.trim(), link: t.link.trim(), ready: !!t.ready })).filter(t => t.title)
+  };
+  $("out").value = "/* Sayt sozlamalari. Bu faylni boshqaruv sahifasi (admin.html) yaratadi. */\nwindow.SITE = " + JSON.stringify(c, null, 2) + ";\n";
 
-$("logoutBtn").addEventListener("click", async () => {
-  await signOut(auth);
-});
-
-$("saveFirestoreBtn").addEventListener("click", async () => {
-  try {
-    $("fsStatus").textContent = "Firestore’ga saqlanmoqda...";
-    const clean = getCleanConfig();
-    await setDoc(settingsDocRef, Object.assign({}, clean, {
-      updatedAt: new Date().toISOString()
-    }), { merge: true });
-    $("fsStatus").textContent = "Saqlandi! Sayt yangilanganda o‘zgarishlar ko‘rinadi.";
-  } catch (err) {
-    $("fsStatus").textContent = "Saqlashda xato: " + err.message;
-  }
-});
-
-$("reloadFirestoreBtn").addEventListener("click", loadFromFirestore);
+  const issues = [];
+  if (c.adminTelegram && !/^[A-Za-z0-9_]{5,32}$/.test(c.adminTelegram)) issues.push("Ustoz Telegram nomi notoʻgʻri koʻrinadi (faqat lotin harf, raqam va _ boʻlishi kerak).");
+  if (!c.adminTelegram) issues.push("Ustoz Telegram nomi yozilmagan, tugmalar kanalga olib boradi.");
+  if (c.courseOpen && !c.price) issues.push("Kurs ochiq, lekin narx yozilmagan.");
+  c.links.filter(l => !/^https?:\/\//i.test(l.url)).forEach(l => issues.push(`"${l.title}" havolasi https:// bilan boshlanishi kerak.`));
+  c.tools.filter(t => t.ready && !t.link).forEach(t => issues.push(`"${t.title}" tayyor deb belgilangan, lekin fayl nomi yozilmagan.`));
+  c.tools.filter(t => t.ready && t.link && !/^(https?:\/\/|[\w\-.]+\.html$)/i.test(t.link)).forEach(t => issues.push(`"${t.title}" fayl nomi .html bilan tugashi yoki https:// bilan boshlanishi kerak.`));
+  $("msgs").innerHTML = issues.length
+    ? `<div class="box err"><b>Tekshiring:</b><ul style="margin:6px 0 0;padding-left:18px">${issues.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`
+    : '<div class="box ok">Hammasi joyida, kodni nusxalashingiz mumkin.</div>';
+}
 
 $("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText($("out").value); }
@@ -359,7 +183,6 @@ $("copy").addEventListener("click", async () => {
   $("copy").textContent = "Nusxalandi";
   setTimeout(() => { $("copy").textContent = "Nusxalash"; }, 2000);
 });
-
 $("download").addEventListener("click", () => {
   const url = URL.createObjectURL(new Blob([$("out").value], { type: "text/javascript;charset=utf-8" }));
   const a = document.createElement("a");
@@ -368,19 +191,8 @@ $("download").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-onAuthStateChanged(auth, async user => {
-  if (user) {
-    $("loginSection").classList.add("hidden");
-    $("adminPanel").classList.remove("hidden");
-    $("authUserEmail").textContent = user.email || "";
-    syncInputsFromState();
-    await loadFromFirestore();
-  } else {
-    $("adminPanel").classList.add("hidden");
-    $("loginSection").classList.remove("hidden");
-    $("authUserEmail").textContent = "";
-  }
-});
+render();
+gen();
 </script>
 </body>
 </html>
