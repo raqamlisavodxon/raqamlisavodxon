@@ -6,6 +6,7 @@ window.SITE = {
   "adminTelegram": "Samijon_Official",
   "phone": "",
   "price": "",
+  "courseOpen": false,
   "links": [],
   "tools": [
     { "title": "eMaktab ish reja formatlagich", "desc": "eMaktab ish rejasini A4 ga moslaydi va chap tomondan pereplyot uchun 2,5 sm joy qoldiradi.", "link": "eMaktab_Ish_Reja_Mukammal.html", "ready": true },
