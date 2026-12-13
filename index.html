@@ -11,7 +11,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Raqamli Savodxon — Kompyuter savodxonligi">
 <meta property="og:description" content="Kompyuter savodxonligini 0 dan oʻrganing va kundalik hujjat ishlarini tezlashtiruvchi bepul vositalardan foydalaning.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="rasm/favicon.png">
+<link rel="apple-touch-icon" href="rasm/apple-touch-icon.png">
+<meta property="og:image" content="https://raqamlisavodxon.uz/rasm/ulashish.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--primary:#1d4ed8;--dark:#1e3a8a;--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#475569;--border:#e2e8f0;--soft:#eff6ff}
 *{box-sizing:border-box}
@@ -102,18 +107,21 @@ details ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
 .extra a{padding:10px 16px;border:1px solid var(--border);border-radius:10px;text-decoration:none;font-weight:600;background:#fff}
 footer{background:#0f172a;color:#94a3b8;padding:36px 20px;margin-top:70px;text-align:center;font-size:14px}
 footer a{color:#7dd3fc}
+.logo-img{display:block;border-radius:8px}
+details p{margin:12px 0 0;color:var(--muted)}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap nav-in">
-    <a href="#" class="logo"><b>RS</b><span id="brand">Raqamli Savodxon</span></a>
+    <a href="#" class="logo"><img class="logo-img" src="rasm/logo.png" alt="" width="36" height="36"><span id="brand">Raqamli Savodxon</span></a>
     <button class="burger" id="burger" aria-label="Menyuni ochish" aria-expanded="false">☰</button>
     <div class="links" id="links">
       <a href="#dastur">Oʻquv dasturi</a>
       <a href="#vositalar">Vositalar</a>
       <a href="#tariflar">Kurs</a>
+      <a href="#savollar">Savollar</a>
       <a href="#boglanish">Bogʻlanish</a>
     </div>
   </div>
@@ -122,11 +130,11 @@ footer a{color:#7dd3fc}
 <header class="hero">
   <div class="hero-in">
     <div class="badge" id="badge"></div>
-    <h1>Kompyuter savodxonligini 0 dan amaliy va oson oʻrganing</h1>
-    <p>Klaviatura, Word, Excel, PDF va internet bilan ishlashni videodarslar orqali oʻrganing. Kundalik hujjat ishlari uchun bepul vositalar ham shu yerda.</p>
+    <h1>Hujjat ishlarini tezlashtiruvchi bepul vositalar va kompyuter savodxonligi kursi</h1>
+    <p>eMaktab ish reja, obyektivka va alifbo oʻgirgich shu yerda, bepul. Word, Excel va PDF boʻyicha kompyuter savodxonligi kursi tayyorlanmoqda: ochilganda birinchi boʻlib Telegram kanalda eʼlon qilamiz.</p>
     <div class="btns">
-      <a class="btn btn-white" id="heroTg" target="_blank" rel="noopener">Telegram kanalga oʻtish</a>
-      <a class="btn btn-line" href="#vositalar">Bepul vositalar</a>
+      <a class="btn btn-white" href="#vositalar">Bepul vositalar</a>
+      <a class="btn btn-line" id="heroTg" target="_blank" rel="noopener">Kursdan xabardor boʻlish</a>
     </div>
   </div>
 </header>
@@ -141,7 +149,7 @@ footer a{color:#7dd3fc}
 <section class="sec" id="dastur">
   <div class="head">
     <h2>Kompyuter savodxonligi dasturi</h2>
-    <p>Oʻquvchilar, talabalar, oʻqituvchilar va ofis xodimlari uchun bosqichma-bosqich darslar</p>
+    <p>Oʻquvchilar, talabalar, oʻqituvchilar va ofis xodimlari uchun reja. Darslar tayyorlanmoqda.</p>
   </div>
   <div class="tags">
     <span>Windows asoslari</span><span>Klaviatura</span><span>Microsoft Word</span><span>Microsoft Excel</span><span>PowerPoint</span><span>PDF</span><span>Internet</span><span>Sunʼiy intellekt</span>
@@ -188,12 +196,13 @@ footer a{color:#7dd3fc}
     <p>Kundalik hujjat ishlarini bir necha soniyada bajarishga yordam beradi</p>
   </div>
   <div class="grid" id="tools"></div>
+  <noscript><p style="text-align:center"><a href="eMaktab_Ish_Reja_Mukammal.html">eMaktab ish reja</a> · <a href="obektivka.html">Obyektivka</a> · <a href="alifbo-ogirgich.html">Alifbo oʻgirgich</a></p></noscript>
 </section>
 
 <section class="sec" id="tariflar">
   <div class="head">
-    <h2>Kursga yozilish</h2>
-    <p>Boshlash uchun bepul darslar ham bor</p>
+    <h2>Kurs va bepul imkoniyatlar</h2>
+    <p>Vositalar hozir ham bepul. Kurs ochilishi haqida kanalda eʼlon qilamiz.</p>
   </div>
   <div class="pricing">
     <div class="plan">
@@ -201,7 +210,7 @@ footer a{color:#7dd3fc}
       <div class="price">0 soʻm</div>
       <ul>
         <li>✓ Bepul vositalar</li>
-        <li>✓ Telegram kanaldagi bepul darslar</li>
+        <li>✓ Kanalda maslahatlar va yangiliklar</li>
       </ul>
       <a class="btn btn-blue" id="freeTg" target="_blank" rel="noopener">Kanalga obuna boʻlish</a>
     </div>
@@ -214,9 +223,23 @@ footer a{color:#7dd3fc}
         <li>✓ Bilimni tekshirish testlari</li>
         <li>✓ Ustoz bilan savol-javob</li>
       </ul>
-      <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Toʻlov va kirish tartibi admin bilan Telegramda kelishiladi.</p>
-      <a class="btn btn-blue" id="proBtn" href="#boglanish">Savol berish</a>
+      <p id="proNote" style="font-size:13px;color:var(--muted);margin:0 0 12px">Narx va ochilish sanasi belgilanganda Telegram kanalda eʼlon qilinadi.</p>
+      <a class="btn btn-blue" id="proBtn" href="#boglanish">Kanalda eʼlonni kutish</a>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="savollar">
+  <div class="head"><h2>Koʻp soʻraladigan savollar</h2></div>
+  <div class="syl">
+    <details><summary>Vositalar rostan ham bepulmi? Roʻyxatdan oʻtish kerakmi?</summary><p>Ha, saytdagi vositalar hozircha bepul va roʻyxatdan oʻtish shart emas. Sahifani oching va foydalaning.</p></details>
+    <details><summary>Kiritgan maʼlumotlarim hech qayerga yuboriladimi?</summary><p>Yoʻq. Vositalar maʼlumotni faqat sizning brauzeringizda qayta ishlaydi va serverga yubormaydi. Maktab yoki internet-kafe kabi umumiy kompyuterda ishlasangiz, hujjatni yuklab olgach qoralamani tozalab qoʻying.</p></details>
+    <details><summary>Kompyuter savodxonligi kursi qachon ochiladi?</summary><p>Ochilish sanasi hali belgilanmagan. Sana va narx tayyor boʻlganda Telegram kanalda eʼlon qilamiz va shu sahifani yangilaymiz.</p></details>
+    <details><summary>Kursda nimalar oʻrgatiladi?</summary><p>Dastur toʻrt moduldan iborat: kompyuter tuzilishi va klaviatura, Microsoft Word (ariza, maʼlumotnoma, obyektivka), Microsoft Excel (jadval va formulalar), internet, PDF va sunʼiy intellekt bilan ishlash. Batafsil roʻyxat yuqoridagi «Kompyuter savodxonligi dasturi» boʻlimida.</p></details>
+    <details><summary>Kurs kimlar uchun? Kompyuterni umuman bilmasam ham boʻladimi?</summary><p>Ha. Kurs 0 dan boshlanadi va oʻquvchilar, talabalar, oʻqituvchilar hamda ofis xodimlari uchun moʻljallangan.</p></details>
+    <details><summary>Kursga qanday yozilaman va toʻlov qanday boʻladi?</summary><p>Kurs ochilganda shu sahifadagi «Kursga yozilish» tugmasi admin bilan Telegramda yozishuvga olib boradi. Toʻlov tartibini admin bilan kelishasiz, darslarga kirish esa yopiq Telegram kanal orqali beriladi.</p></details>
+    <details><summary>Alifbo oʻgirgich natijasi har doim toʻgʻrimi?</summary><p>U tez yordamchi vosita. Chet tildagi ismlar va soʻzlar kutilmagan tarzda oʻzgarishi mumkin, shuning uchun muhim hujjatda natijani oʻzingiz tekshirib chiqing.</p></details>
+    <details><summary>Savol yoki taklifim bor. Kimga yozaman?</summary><p>Telegramda admin bilan bogʻlaning: «Bogʻlanish» boʻlimidagi tugma sizni toʻgʻridan-toʻgʻri yozishmaga olib boradi.</p></details>
   </div>
 </section>
 
@@ -231,6 +254,7 @@ footer a{color:#7dd3fc}
 </section>
 
 <footer>
+  <p><img class="logo-img" src="rasm/logo.png" alt="" width="48" height="48" style="margin:0 auto 10px"></p>
   <p><strong id="fBrand"></strong> — rasmiy kanal: <a id="fTg" target="_blank" rel="noopener"></a></p>
   <p>© <span id="year"></span> Barcha huquqlar himoyalangan.</p>
 </footer>
@@ -269,10 +293,12 @@ $("tools").innerHTML = C.tools.map(t => `
     ${t.ready ? `<a class="btn btn-blue" href="${esc(t.link)}">Vositani ochish</a>` : `<span class="btn btn-off">Tez kunda</span>`}
   </div>`).join("");
 
-$("proBtn").href = adminUrl;
+const open = !!(C.courseOpen && C.price);
+$("proBtn").href = open ? adminUrl : C.channelUrl;
 $("proBtn").target = "_blank";
 $("proBtn").rel = "noopener";
-if (C.price) { $("price").textContent = C.price; $("proBtn").textContent = "Kursga yozilish"; }
+if (C.price) $("price").textContent = C.price;
+if (open) { $("proBtn").textContent = "Kursga yozilish"; $("proNote").textContent = "Toʻlov va kirish tartibi admin bilan Telegramda kelishiladi."; }
 const safeUrl = u => /^(https?:\/\/|tel:|mailto:)/i.test(u) ? u : "#";
 $("extra").innerHTML = (C.links || []).map(l => `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.title)}</a>`).join("");
 
