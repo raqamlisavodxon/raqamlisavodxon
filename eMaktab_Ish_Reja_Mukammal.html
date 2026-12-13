@@ -264,15 +264,16 @@ function buildStyledSheet(workbook, sheetName, rows) {
       });
       const mavzu = String(rowArr[1] || '');
       const vazifa = String(rowArr[2] || '');
-      const linesB = Math.floor(mavzu.length / 42) + 1;
-      const linesC = Math.floor(vazifa.length / 18) + 1;
+      const linesB = Math.floor(mavzu.length / 40) + 1;
+      const linesC = Math.floor(vazifa.length / 17) + 1;
       row.height = Math.max(22, Math.max(linesB, linesC) * 18);
     }
   });
 
-  ws.getColumn(1).width = 13;
-  ws.getColumn(2).width = 52;
-  ws.getColumn(3).width = 25;
+  ws.pageSetup.printArea = `A1:C${yeniRows.length}`;
+  ws.getColumn(1).width = 12;
+  ws.getColumn(2).width = 47;
+  ws.getColumn(3).width = 23;
 }
 
 function downloadBlob(blob, filename) {
