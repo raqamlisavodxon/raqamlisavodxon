@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Oʻqituvchilar uchun obyektivka (maʼlumotnoma) generatori: maʼlumotni kiriting, A4 ga chop eting yoki .doc qilib yuklab oling. Bepul, maʼlumot hech qayerga yuborilmaydi.">
-<title>O‘qituvchilar uchun Obektivka Ustaxonasi — Raqamli Ustoz</title>
+<title>O‘qituvchilar uchun Obyektivka ustaxonasi — Raqamli Savodxon</title>
 <style>
   :root {
     --bg: #f4f6f9;
@@ -550,14 +550,31 @@
     .a4-page { min-height: 296mm; }
   }
 </style>
+<link rel="icon" type="image/png" href="rasm/favicon.png">
+<link rel="apple-touch-icon" href="rasm/apple-touch-icon.png">
+<link rel="canonical" href="https://raqamlisavodxon.uz/obektivka.html">
+<meta property="og:image" content="https://raqamlisavodxon.uz/rasm/ulashish.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.rs-cta{display:flex;gap:14px;align-items:center;max-width:980px;margin:18px auto 0;padding:16px 18px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;font-family:'Segoe UI',system-ui,sans-serif;color:#0f172a;text-align:left}
+.rs-cta img{width:56px;height:56px;border-radius:10px;flex:none}
+.rs-cta strong{font-size:16px}
+.rs-cta p{margin:4px 0 10px;font-size:14px;line-height:1.5;color:#475569}
+.rs-cta a{display:inline-block;margin:0 14px 0 0;padding:10px 14px;min-height:44px;line-height:24px;font-size:14px;font-weight:700;color:#1d4ed8;text-decoration:none}
+.rs-cta a.main{background:#1d4ed8;color:#fff;border-radius:8px}
+@media (max-width:520px){.rs-cta{flex-direction:column;align-items:flex-start}}
+@media print{.rs-cta{display:none!important}}
+</style>
 </head>
 <body>
 <div class="app-shell">
   <a class="back" href="index.html">← Bosh sahifa</a>
   <header class="topbar">
     <div class="brand">
-      <h1>O‘qituvchilar uchun Obektivka Ustaxonasi</h1>
-      <p>Qoralamani brauzerda saqlash, tekshirish va rasmiy .doc formatiga chiqarish — Raqamli Ustoz</p>
+      <h1>O‘qituvchilar uchun Obyektivka ustaxonasi</h1>
+      <p>Qoralamani brauzerda saqlash, tekshirish va rasmiy .doc formatiga chiqarish — Raqamli Savodxon</p>
     </div>
     <div class="topbar-actions">
       <button type="button" id="sampleBtn">O‘qituvchi namunasi</button>
@@ -766,7 +783,15 @@
     </div>
 
     <div class="preview-wrapper" id="a4Preview"></div>
-  </section>
+  <aside class="rs-cta">
+  <img src="rasm/logo.png" alt="Raqamli Savodxon logotipi" width="56" height="56">
+  <div>
+    <strong>Kompyuter savodxonligi kursi tayyorlanmoqda</strong>
+    <p>Word, Excel va PDF boʻyicha amaliy darslar. Kurs ochilganda birinchi boʻlib Telegram kanalda eʼlon qilamiz.</p>
+    <a class="main" href="https://t.me/raqamli_savodxon" target="_blank" rel="noopener">Kanalga obuna boʻlish</a><a href="index.html#vositalar">Boshqa vositalar</a>
+  </div>
+</aside>
+</section>
 </div>
 
 <script>
@@ -1285,7 +1310,7 @@ function downloadDocFile() {
           xmlns="http://www.w3.org/TR/REC-html40">
     <head>
       <meta charset="utf-8">
-      <title>Obektivka</title>
+      <title>Obyektivka</title>
       <style>
         @page {
           size: A4 portrait;
@@ -1407,7 +1432,7 @@ function downloadDocFile() {
   `;
 
   const blob = new Blob(["\ufeff", wordHtml], { type: "application/msword;charset=utf-8" });
-  const safeName = (state.fio.trim() || "Obektivka").replace(/[\\/:*?"<>|]+/g, "_");
+  const safeName = (state.fio.trim() || "Obyektivka").replace(/[\\/:*?"<>|]+/g, "_");
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -1520,7 +1545,7 @@ function bindEvents() {
 
   document.getElementById("exportJsonBtn").addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-    const safeName = (state.fio.trim() || "obektivka_qoralama").replace(/[\\/:*?"<>|]+/g, "_");
+    const safeName = (state.fio.trim() || "obyektivka_qoralama").replace(/[\\/:*?"<>|]+/g, "_");
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
