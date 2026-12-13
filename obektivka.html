@@ -1269,11 +1269,32 @@ function renderPreview() {
   document.getElementById("a4Preview").innerHTML = buildDocumentHtml();
 }
 
+// Word "data:" rasmni koʻrsatmaydi, shuning uchun .doc ni MHTML qilib, rasmni alohida qism sifatida joylaymiz
+function photoParts(dataUrl) {
+  const m = /^data:image\/(jpeg|png);base64,([A-Za-z0-9+\/=]+)$/.exec(dataUrl || "");
+  return m ? { mime: "image/" + m[1], b64: m[2], url: "file:///C:/rs/foto." + (m[1] === "png" ? "png" : "jpg") } : null;
+}
+function toBase64Utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+const wrap76 = s => s.replace(/.{1,76}/g, "$&\r\n");
+function buildMhtml(html, photo) {
+  const B = "----=_NextPart_RaqamliSavodxon";
+  let out = "MIME-Version: 1.0\r\nContent-Type: multipart/related; type=\"text/html\"; boundary=\"" + B + "\"\r\n\r\n";
+  out += "--" + B + "\r\nContent-Type: text/html; charset=\"utf-8\"\r\nContent-Transfer-Encoding: base64\r\nContent-Location: file:///C:/rs/obyektivka.htm\r\n\r\n" + wrap76(toBase64Utf8(html)) + "\r\n";
+  if (photo) out += "--" + B + "\r\nContent-Type: " + photo.mime + "\r\nContent-Transfer-Encoding: base64\r\nContent-Location: " + photo.url + "\r\n\r\n" + wrap76(photo.b64) + "\r\n";
+  return out + "--" + B + "--\r\n";
+}
+
 function downloadDocFile() {
+  const photo = photoParts(state.photoDataUrl);
   const fio = state.fio.trim() || "[FAMILIYA ISM SHARIF]";
   const fioUpper = fio.toUpperCase();
-  const photoInner = state.photoDataUrl
-    ? `<img src="${state.photoDataUrl}" width="110" height="146" alt="3x4 rasm" style="width:2.9cm;height:3.87cm;">`
+  const photoInner = photo
+    ? `<img src="${photo.url}" width="110" height="146" alt="3x4 rasm" style="width:2.9cm;height:3.87cm;">`
     : `<span style="font-size:8.5pt;">3×4 sm<br>fotosurat<br>(oxirgi 3 oyda<br>olingan)</span>`;
 
   const workLinesWord = state.workHistory
@@ -1431,7 +1452,7 @@ function downloadDocFile() {
     </html>
   `;
 
-  const blob = new Blob(["\ufeff", wordHtml], { type: "application/msword;charset=utf-8" });
+  const blob = new Blob([buildMhtml(wordHtml, photo)], { type: "application/msword" });
   const safeName = (state.fio.trim() || "Obyektivka").replace(/[\\/:*?"<>|]+/g, "_");
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
