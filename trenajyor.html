@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klaviatura trenajyori — Raqamli Savodxon</title>
+<meta name="description" content="Bepul klaviatura trenajyori: harflar, soʻzlar va gaplarni terib, tezlik va aniqlikni oʻlchang.">
+<link rel="canonical" href="https://raqamlisavodxon.uz/trenajyor.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta property="og:image" content="https://raqamlisavodxon.uz/rasm/ulashish.png">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:16px;font-family:'Segoe UI',system-ui,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.5}
+main{max-width:720px;margin:0 auto}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:#1e3a8a}
+.brand img{border-radius:6px}
+h1{font-size:24px;color:#1e3a8a}
+button,.btn{font:inherit;font-weight:700;display:inline-block;min-height:46px;padding:10px 18px;margin:0 8px 10px 0;border-radius:10px;border:2px solid #1d4ed8;background:#fff;color:#1d4ed8;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],.btn{background:#1d4ed8;color:#fff}
+#text,textarea{font:22px/1.7 Consolas,ui-monospace,monospace;width:100%;border:1px solid #cbd5e1;border-radius:12px;background:#fff;padding:14px}
+#text{user-select:none;overflow-wrap:anywhere}
+textarea{margin-top:12px;min-height:130px;color:#0f172a}
+.ok{color:#15803d;background:#dcfce7}
+.no{color:#b91c1c;background:#fee2e2}
+.now{border-bottom:3px solid #1d4ed8}
+#stats{font-weight:700}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="/"><img src="rasm/logo.png" alt="" width="28" height="28">Raqamli Savodxon</a>
+<h1>Klaviatura trenajyori</h1>
+<p>Koʻrsatilgan matnni tering. Vaqt birinchi harfdan boshlanadi.</p>
+<div id="levels"><button data-l="0">Harflar</button><button data-l="1">Soʻzlar</button><button data-l="2">Gaplar</button></div>
+<div id="text"></div>
+<textarea id="input" aria-label="Matnni shu yerga tering" placeholder="Shu yerga tering..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+<p id="stats" role="status"></p>
+<button id="next">Yangi matn</button>
+<a class="btn" id="tg" href="https://t.me/raqamli_savodxon" target="_blank" rel="noopener" hidden>Darslar uchun Telegram kanal</a>
+</main>
+<script>
+const DATA = [
+  ["ff jj fj jf fjf jfj dd kk dk kd fdjk kjdf", "ss ll as sl la al dala sal lak jala salsa", "gg hh gh hg fgf jhj asdf ghjkl lkjhg fdsa", "rr uu ru ur fr ju ee ii ei ie frei juri", "aa oo ao oa ana ona non nom mana ota"],
+  ["kitob daftar qalam maktab ustoz dars sinf doska", "monitor klaviatura sichqoncha printer skaner fayl", "o'quvchi o'qituvchi bog' tog' shahar choyxona chiroq", "papka hujjat rasm video musiqa dastur tugma ekran"],
+  ["Kompyuter ma'lumotni qabul qiladi va qayta ishlaydi.", "Har kuni mashq qilsangiz, tez yozishni o'rganasiz.", "Fayllarni papkalarga ajratib saqlash juda qulay.", "Ctrl va S tugmalari hujjatni tez saqlaydi.", "Shoshilmang, avval to'g'ri yozishni o'rganing."]
+];
+const $ = id => document.getElementById(id);
+const norm = c => c.replace(/[’‘'ʻʼ`´]/, "'");
+let level = 0, text = "", last = -1, start = 0, prev = "", typed = 0, errors = 0;
+function load(l) {
+  level = l;
+  let i; do i = Math.floor(Math.random() * DATA[l].length); while (i === last);
+  last = i; text = DATA[l][i]; start = 0; prev = ""; typed = 0; errors = 0;
+  $("text").textContent = "";
+  [...text].forEach(c => { const s = document.createElement("span"); s.textContent = c; $("text").append(s); });
+  $("text").firstChild.className = "now";
+  $("input").value = ""; $("input").readOnly = false; $("input").maxLength = text.length;
+  $("stats").textContent = ""; $("tg").hidden = true;
+  document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.l === l));
+}
+$("input").addEventListener("input", () => {
+  const v = $("input").value.slice(0, text.length);
+  if (!start && v) start = Date.now();
+  let same = 0; while (same < prev.length && prev[same] === v[same]) same++;
+  for (let i = same; i < v.length; i++) { typed++; if (norm(v[i]) !== norm(text[i])) errors++; }
+  prev = v;
+  let right = 0;
+  [...$("text").children].forEach((s, i) => {
+    const good = i < v.length && norm(v[i]) === norm(text[i]);
+    if (good) right++;
+    s.className = i < v.length ? (good ? "ok" : "no") : i === v.length ? "now" : "";
+  });
+  const min = Math.max((Date.now() - start) / 60000, 1 / 60);
+  const done = v.length >= text.length;
+  const acc = typed ? Math.round((typed - errors) / typed * 100) : 100;
+  $("stats").textContent = `${done ? "Tugadi! " : ""}Tezlik: ${start ? Math.round(right / min) : 0} belgi/daqiqa · Aniqlik: ${acc}% · Xato: ${errors}`;
+  if (done) { $("input").readOnly = true; $("tg").hidden = false; }
+});
+$("input").addEventListener("keydown", e => { if (e.key === "Enter") e.preventDefault(); });
+["paste", "drop"].forEach(n => $("input").addEventListener(n, e => e.preventDefault()));
+document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { last = -1; load(+b.dataset.l); $("input").focus(); });
+$("next").onclick = () => { load(level); $("input").focus(); };
+load(0);
+</script>
+</body>
+</html>
