@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kompyuter savodxonligi testi — Raqamli Savodxon</title>
+<meta name="description" content="Klaviatura va Word boʻyicha bepul test: 15 va 25 savol, natija darhol chiqadi.">
+<link rel="canonical" href="https://raqamlisavodxon.uz/test.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta property="og:image" content="https://raqamlisavodxon.uz/rasm/ulashish.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;font-family:'Segoe UI',system-ui,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.5}
+main{max-width:720px;margin:0 auto}
+a{color:#1d4ed8}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:#1e3a8a}
+.brand img{border-radius:6px}
+h1{font-size:24px;color:#1e3a8a}
+button,.btn{font:inherit;font-weight:700;display:inline-block;min-height:46px;padding:10px 18px;margin:0 8px 10px 0;border-radius:10px;border:2px solid #1d4ed8;background:#fff;color:#1d4ed8;cursor:pointer;text-decoration:none}
+button.main,.btn{background:#1d4ed8;color:#fff}
+fieldset{border:1px solid #e2e8f0;border-radius:12px;background:#fff;margin:0 0 14px;padding:14px}
+legend{float:left;width:100%;font-weight:700;margin-bottom:8px;padding:0}
+label{clear:both;display:flex;gap:10px;padding:10px;border-radius:8px;cursor:pointer;min-height:44px;align-items:center}
+label.ok{background:#dcfce7}
+label.no{background:#fee2e2}
+#result{background:#fff;border:2px solid #1d4ed8;border-radius:12px;padding:18px;margin-bottom:16px}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="/"><img src="rasm/logo.png" alt="" width="28" height="28">Raqamli Savodxon</a>
+<h1>Kompyuter savodxonligi testi</h1>
+<p>Testni tanlang. Roʻyxatdan oʻtish shart emas, natija saqlanmaydi.</p>
+<div><button data-t="0">Klaviatura va Ctrl (15 savol)</button><button data-t="1">Tugmalar va Word (25 savol)</button></div>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<form id="quiz"></form>
+<p id="warn" role="alert"></p>
+<button class="main" id="check" hidden>Tekshirish</button>
+</main>
+<script>
+// Har bir savolda birinchi variant toʻgʻri; ekranda variantlar aralashtiriladi.
+const TESTS = [[
+["“Kompyuter|savodxonligi” (| — kursor, probel yoʻq). Backspace bir marta bosilsa, qaysi harf oʻchadi?","r harfi","s harfi","y harfi","Hech qaysi"],
+["“Kompyuter|savodxonligi” (| — kursor, probel yoʻq). Delete bir marta bosilsa, qaysi harf oʻchadi?","s harfi","r harfi","o harfi","Hech qaysi, kursor chapga siljiydi"],
+["Kursorni qator oxiriga olib boradigan tugma qaysi?","End","Home","Tab","Delete"],
+["Kursorni qator boshiga olib boradigan tugma qaysi?","Home","End","Backspace","Ctrl + End"],
+["Abzats boshida joy qoldirish uchun Space ni koʻp bosish oʻrniga qaysi tugma ishlatiladi?","Tab","Home","Delete","Ctrl + Z"],
+["Hujjatdagi barcha matnni belgilash kombinatsiyasi qaysi?","Ctrl + A","Ctrl + C","Ctrl + X","Ctrl + V"],
+["Matnni joyida qoldirib, boshqa joyga nusxalash uchun nima bosiladi?","Ctrl + C, keyin Ctrl + V","Ctrl + X, keyin Ctrl + V","Ctrl + Z, keyin Ctrl + V","Ctrl + A, keyin Ctrl + C"],
+["Matnni joyidan olib, boshqa joyga koʻchirish uchun nima bosiladi?","Ctrl + X, keyin Ctrl + V","Ctrl + C, keyin Ctrl + V","Ctrl + Z, keyin Ctrl + Y","Ctrl + P, keyin Ctrl + S"],
+["Oxirgi amalni bekor qilish kombinatsiyasi qaysi?","Ctrl + Z","Ctrl + Y","Ctrl + S","Ctrl + A"],
+["Ctrl + Z bilan bekor qilingan amalni qaytarish kombinatsiyasi qaysi?","Ctrl + Y","Ctrl + X","Ctrl + P","Delete"],
+["Chop etish oynasini qaysi kombinatsiya ochadi?","Ctrl + P","Ctrl + S","Ctrl + V","Ctrl + Z"],
+["Oʻzgarishlarni tez saqlash uchun nima bosiladi?","Ctrl + S","Ctrl + C","Ctrl + A","Ctrl + P"],
+["Hujjat boshiga tez oʻtish kombinatsiyasi qaysi?","Ctrl + Home","Ctrl + End","Home","Tab"],
+["Hujjat oxiriga tez oʻtish kombinatsiyasi qaysi?","Ctrl + End","Ctrl + Home","End","Backspace"],
+["Ortiqcha oʻchirib yuborilgan soʻzni sichqonchasiz qaytarish uchun nima bosiladi?","Ctrl + Z","Delete","Ctrl + A","End"]
+],[
+["Kursordan chapdagi belgini qaysi tugma oʻchiradi?","Backspace","Delete","Esc","Space"],
+["Kursordan oʻngdagi belgini qaysi tugma oʻchiradi?","Delete","Backspace","Shift","Caps Lock"],
+["Soʻzlar orasiga boʻsh joy qoʻyadigan tugma qaysi?","Space","Enter","Ctrl","Alt"],
+["Yangi abzats boshlash yoki tanlangan buyruqni tasdiqlash tugmasi qaysi?","Enter","Esc","Shift","Delete"],
+["Ochilgan oyna yoki menyuni bekor qilib yopadigan tugma qaysi?","Esc","Enter","Caps Lock","Space"],
+["Doimiy KATTA HARF rejimini qaysi tugma yoqadi?","Caps Lock","Shift","Alt","Ctrl"],
+["Tugmaning yuqori qismidagi belgini (!, @, %) yozish uchun qaysi tugma bosib turiladi?","Shift","Caps Lock","Space","Esc"],
+["Word’da Ctrl tugmasi koʻpincha nima uchun ishlatiladi?","Boshqa tugmalar bilan tezkor buyruqlar uchun","Faqat boʻsh joy tashlash uchun","Faqat katta harf yozish uchun","Faqat matn oʻchirish uchun"],
+["Word’da Alt tugmasi nima qiladi?","Menyu va tezkor buyruqlarni faollashtiradi","Chapdagi belgini oʻchiradi","Yangi sahifa ochadi","Boʻsh joy qoʻyadi"],
+["Caps Lock yoqiq turganda bitta kichik harf yozish uchun qaysi tugma bosib turiladi?","Shift","Esc","Enter","Delete"],
+["Belgilangan abzatsda Delete yoki Backspace bosilsa nima boʻladi?","Belgilangan matn butunlay oʻchadi","Faqat oxirgi harf oʻchadi","Yangi sahifa qoʻshiladi","Matn katta harfga oʻtadi"],
+["Matndagi ortiqcha boʻsh joy qaysi tugmalar bilan oʻchiriladi?","Backspace yoki Delete","Caps Lock yoki Esc","Alt yoki Enter","Faqat Enter"],
+["Soʻzlar KATTA HARFDA yozilib ketayotgan boʻlsa, avval nimani bosish kerak?","Caps Lock","Space","Delete","Alt"],
+["Word’da Shift + Enter nima qiladi?","Yangi abzatssiz yangi qatorga oʻtadi","Dasturni yopadi","Belgilangan matnni oʻchiradi","Harflarni kichraytiradi"],
+["Word’da Ctrl + Enter nima qiladi?","Yangi sahifa boshlaydi","Hujjatni saqlaydi","Matnni oʻchiradi","Oynani yopadi"],
+["Word’da Ctrl + Backspace nima qiladi?","Chapdagi butun soʻzni oʻchiradi","Hujjatni chop etadi","Matnni oʻrtaga tekislaydi","Barcha matnni belgilaydi"],
+["Word’da Ctrl + Delete nima qiladi?","Oʻngdagi butun soʻzni oʻchiradi","Yangi hujjat yaratadi","Matn tagiga chizadi","Savol belgisini chiqaradi"],
+["Shift bosib turilib, strelka tugmalari bosilsa nima boʻladi?","Matn belgilanadi","Hujjat saqlanadi","Menyu yashirinadi","Raqamlar oʻchadi"],
+["Word’da Ctrl + F nima uchun ishlatiladi?","Matndan qidirish","Faylni yopish","Sahifani chop etish","Shriftni kattalashtirish"],
+["Word’da Ctrl + B belgilangan matnni nima qiladi?","Qalin qiladi","Tagiga chizadi","Qiya qiladi","Oʻchiradi"],
+["“Topish va almashtirish” oynasini oʻzgarishsiz yopadigan tugma qaysi?","Esc","Space","Caps Lock","Shift"],
+["Word’da Alt bosilganda menyu lentasida nima paydo boʻladi?","Tezkor harf va raqamlar (Key Tips)","Barcha matn oʻchadi","Hujjat chop etiladi","Kursor boshqa sahifaga oʻtadi"],
+["Qaysi tugma belgi oʻchirmay boʻsh joy hosil qiladi?","Space","Backspace","Delete","Esc"],
+["“kitob|daftar” yozuvida (| — kursor) b harfini oʻchirish uchun nima bosiladi?","Backspace","Delete","Enter","Alt"],
+["“kitob|daftar” yozuvida (| — kursor) d harfini oʻchirish uchun nima bosiladi?","Delete","Backspace","Shift","Caps Lock"]
+]];
+const $ = id => document.getElementById(id);
+const el = (tag, text, parent) => { const e = document.createElement(tag); if (text) e.textContent = text; if (parent) parent.append(e); return e; };
+let cur = 0, warned = false;
+const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function start(n) {
+  cur = n; warned = false;
+  $("quiz").textContent = ""; $("result").hidden = true; $("warn").textContent = ""; $("check").hidden = false;
+  TESTS[n].forEach(([q, ...opts], i) => {
+    const f = el("fieldset", "", $("quiz")); el("legend", `${i + 1}. ${q}`, f);
+    mix(opts.map((t, k) => ({ t, ok: k === 0 }))).forEach(o => {
+      const l = el("label", "", f), r = el("input", "", l);
+      r.type = "radio"; r.name = "q" + i; r.dataset.ok = o.ok ? "1" : ""; el("span", o.t, l);
+    });
+  });
+}
+$("check").onclick = () => {
+  const sets = [...$("quiz").children], total = sets.length;
+  const left = sets.filter(f => !f.querySelector("input:checked")).length;
+  if (left && !warned) { warned = true; $("warn").textContent = `${left} ta savol javobsiz. Baribir tekshirish uchun tugmani yana bosing.`; return; }
+  let score = 0;
+  sets.forEach(f => {
+    const sel = f.querySelector("input:checked");
+    if (sel && sel.dataset.ok) score++;
+    f.querySelectorAll("input").forEach(r => {
+      r.disabled = true;
+      if (r.dataset.ok) { r.parentElement.classList.add("ok"); el("strong", "✓ toʻgʻri", r.parentElement); }
+      else if (r.checked) { r.parentElement.classList.add("no"); el("strong", "✗ sizning javobingiz", r.parentElement); }
+    });
+  });
+  const pct = Math.round(score / total * 100), box = $("result");
+  box.textContent = ""; box.hidden = false;
+  el("h2", `${score} / ${total} (${pct}%)`, box);
+  el("p", pct >= 85 ? "Aʼlo! Tugmalarni ishonchli ajratasiz." : pct >= 65 ? "Yaxshi. Xato javoblarni takrorlang." : "Amaliy mashqni qayta bajarib, yana urinib koʻring.", box);
+  const a = el("a", "Darslar uchun Telegram kanal", box); a.className = "btn"; a.href = "https://t.me/raqamli_savodxon"; a.target = "_blank"; a.rel = "noopener";
+  const again = el("button", "Qayta ishlash", box); again.onclick = () => { start(cur); scrollTo(0, 0); };
+  $("check").hidden = true; $("warn").textContent = ""; box.focus(); box.scrollIntoView();
+};
+document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => start(+b.dataset.t));
+</script>
+</body>
+</html>
