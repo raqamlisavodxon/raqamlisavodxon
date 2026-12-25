@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://raqamlisavodxon.uz/rasm/ulashish.png">
 <style>
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;padding:16px;font-family:'Segoe UI',system-ui,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.5}
 main{max-width:720px;margin:0 auto}
 a{color:#1d4ed8}
@@ -100,6 +101,7 @@ function start(n) {
 }
 $("check").onclick = () => {
   const sets = [...$("quiz").children], total = sets.length;
+  if (!total) return;
   const left = sets.filter(f => !f.querySelector("input:checked")).length;
   if (left && !warned) { warned = true; $("warn").textContent = `${left} ta savol javobsiz. Baribir tekshirish uchun tugmani yana bosing.`; return; }
   let score = 0;
