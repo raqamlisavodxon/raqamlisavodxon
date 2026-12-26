@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fayl turlarini toping — Raqamli Savodxon</title>
+<meta name="description" content="Fayl kengaytmalarini oʻyin orqali oʻrganing: DOCX, XLSX, PDF, JPG, ZIP va boshqalar.">
+<link rel="canonical" href="https://raqamlisavodxon.uz/fayl-turlari.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta property="og:image" content="https://raqamlisavodxon.uz/rasm/ulashish.png">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:16px;font-family:'Segoe UI',system-ui,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.45}
+main{max-width:720px;margin:0 auto}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:#1e3a8a}
+.brand img{border-radius:6px}
+h1{font-size:24px;color:#1e3a8a;margin:12px 0}
+button,.btn{font:inherit;font-weight:700;display:inline-block;min-height:46px;padding:10px 18px;margin:0 8px 10px 0;border-radius:10px;border:2px solid #1d4ed8;background:#fff;color:#1d4ed8;cursor:pointer;text-decoration:none}
+.btn{background:#1d4ed8;color:#fff}
+kbd{font:700 14px Consolas,monospace;border:1px solid #94a3b8;border-bottom-width:3px;border-radius:6px;padding:1px 7px;background:#fff;white-space:nowrap}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+#q{font:700 24px Consolas,monospace;background:#fff;border:2px solid #1d4ed8;border-radius:12px;padding:24px;text-align:center;overflow-wrap:anywhere}
+#opts button{width:100%;margin:0 0 10px;text-align:left}
+#opts button.ok{background:#dcfce7;border-color:#15803d;color:#14532d}
+#opts button.no{background:#fee2e2;border-color:#b91c1c;color:#7f1d1d}
+#msg,#num{font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="/"><img src="rasm/logo.png" alt="" width="28" height="28">Raqamli Savodxon</a>
+<h1>Fayl turlarini toping</h1>
+<p>Fayl nomining oxiridagi kengaytmaga qarang va uning turini tanlang.</p>
+<p id="num"></p>
+<div id="q"></div>
+<p id="msg" role="status"></p>
+<div id="opts"></div>
+<button id="next" hidden>Keyingisi</button>
+<a class="btn" id="tg" href="https://t.me/raqamli_savodxon" target="_blank" rel="noopener" hidden>Darslar uchun Telegram kanal</a>
+</main>
+<script>
+// [fayl nomi, turi, izoh]
+const F = [
+["hisobot.docx","Word hujjati","Matnli hujjat, Word dasturida ochiladi."],
+["baholar.xlsx","Excel jadvali","Jadval va hisob-kitoblar uchun."],
+["taqdimot.pptx","PowerPoint taqdimoti","Slaydlardan iborat."],
+["diplom.pdf","PDF hujjati","Koʻrinishi har qurilmada bir xil saqlanadi."],
+["oila.jpg","Rasm","JPG eng koʻp tarqalgan rasm formati."],
+["logotip.png","Rasm","PNG shaffof fonni saqlay oladi."],
+["qoshiq.mp3","Musiqa yoki ovoz","MP3 ovozli fayl."],
+["dars.mp4","Video","MP4 video fayl."],
+["hujjatlar.zip","Arxiv","Bir nechta fayl bitta faylga siqilgan."],
+["eslatma.txt","Oddiy matn","Bezaksiz matn, Bloknotda ochiladi."],
+["sahifa.html","Veb-sahifa","Brauzerda ochiladi."],
+["ornatish.exe","Dastur fayli","Ishga tushadigan fayl. Notanish manbadan kelsa, ochmang."]
+];
+const $ = id => document.getElementById(id);
+const mix = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+let list, n, score;
+function start() { list = mix(F).slice(0, 10); n = 0; score = 0; $("tg").hidden = true; ask(); }
+function ask() {
+  $("next").hidden = true; $("msg").textContent = ""; $("opts").textContent = "";
+  const [file, type, info] = list[n];
+  $("num").textContent = `${n + 1} / ${list.length}`; $("q").textContent = file;
+  const wrong = mix([...new Set(F.map(x => x[1]))].filter(t => t !== type)).slice(0, 3);
+  mix([type, ...wrong]).forEach(t => {
+    const b = $("opts").appendChild(document.createElement("button"));
+    b.textContent = t;
+    b.onclick = () => {
+      [...$("opts").children].forEach(x => { x.disabled = true; if (x.textContent === type) { x.className = "ok"; x.textContent += " ✓"; } });
+      if (t === type) { score++; $("msg").textContent = "Toʻgʻri! " + info; }
+      else { b.className = "no"; b.textContent += " ✗"; $("msg").textContent = "Notoʻgʻri. " + info; }
+      $("next").hidden = false; $("next").textContent = n + 1 < list.length ? "Keyingisi" : "Natija";
+    };
+  });
+}
+$("next").onclick = () => {
+  if (n === list.length) return start();
+  if (++n < list.length) return ask();
+  $("num").textContent = ""; $("q").textContent = `${score} / ${list.length}`; $("opts").textContent = "";
+  $("msg").textContent = score >= 8 ? "Aʼlo!" : "Yana bir marta urinib koʻring.";
+  $("next").textContent = "Qayta oʻynash"; $("tg").hidden = false;
+};
+start();
+</script>
+</body>
+</html>

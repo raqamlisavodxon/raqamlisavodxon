@@ -13,6 +13,10 @@ window.SITE = {
     { "title": "Obyektivka generatori", "desc": "A4 formatdagi obyektivkani toʻldirish, chop etish va yuklab olish.", "link": "obektivka.html", "ready": true },
     { "title": "Yangi oʻzbek alifbosiga oʻgirgich", "desc": "Matnni Ö, Ğ, Ş, Ç harflari asosidagi yangi alifboga oʻtkazadi.", "link": "alifbo-ogirgich.html", "ready": true },
     { "title": "Kompyuter savodxonligi testi", "desc": "Klaviatura, Word va Excel boʻyicha bilimni tekshiruvchi test.", "link": "test.html", "ready": true },
-    { "title": "Klaviatura trenajyori", "desc": "Harf, soʻz va gaplarni terib, tezlik va aniqlikni oshiring.", "link": "trenajyor.html", "ready": true }
+    { "title": "Klaviatura trenajyori", "desc": "Harf, soʻz va gaplarni terib, tezlik va aniqlikni oshiring.", "link": "trenajyor.html", "ready": true },
+    { "title": "Sichqoncha mashqi", "desc": "Nishonni bosish, ikki marta bosish va sudrab olib borishni mashq qiling.", "link": "sichqoncha.html", "ready": true },
+    { "title": "Tugmalar oʻyini", "desc": "Tezkor tugmalarni oʻyin orqali yodlang.", "link": "oyin.html", "ready": true },
+    { "title": "Tugmalar shpargalkasi", "desc": "Eng kerakli tugmalar roʻyxati, A4 ga chop etiladi.", "link": "shpargalka.html", "ready": true },
+    { "title": "Fayl turlarini toping", "desc": "DOCX, PDF, JPG, ZIP va boshqa formatlarni tanishni oʻrganing.", "link": "fayl-turlari.html", "ready": true }
   ]
 };

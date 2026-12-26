@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugmalar oʻyini — Raqamli Savodxon</title>
+<meta name="description" content="Tezkor tugmalarni oʻyin orqali yodlang: savolni oʻqing va klaviaturada bosing.">
+<link rel="canonical" href="https://raqamlisavodxon.uz/oyin.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta property="og:image" content="https://raqamlisavodxon.uz/rasm/ulashish.png">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:16px;font-family:'Segoe UI',system-ui,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.45}
+main{max-width:720px;margin:0 auto}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:#1e3a8a}
+.brand img{border-radius:6px}
+h1{font-size:24px;color:#1e3a8a;margin:12px 0}
+button,.btn{font:inherit;font-weight:700;display:inline-block;min-height:46px;padding:10px 18px;margin:0 8px 10px 0;border-radius:10px;border:2px solid #1d4ed8;background:#fff;color:#1d4ed8;cursor:pointer;text-decoration:none}
+.btn{background:#1d4ed8;color:#fff}
+kbd{font:700 14px Consolas,monospace;border:1px solid #94a3b8;border-bottom-width:3px;border-radius:6px;padding:1px 7px;background:#fff;white-space:nowrap}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+#q{font-size:22px;font-weight:700;background:#fff;border:2px solid #1d4ed8;border-radius:12px;padding:24px;text-align:center;min-height:110px}
+#msg{font-weight:700;min-height:44px}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="/"><img src="rasm/logo.png" alt="" width="28" height="28">Raqamli Savodxon</a>
+<h1>Tugmalar oʻyini</h1>
+<p>Savolni oʻqing va kerakli tugmalarni klaviaturada bosing. Oʻyin uchun kompyuter klaviaturasi kerak.</p>
+<div id="q" role="status">“Boshlash” tugmasini bosing.</div>
+<p id="msg" role="status"></p>
+<button id="go">Boshlash</button><button id="skip" hidden>Javobni koʻrsatish</button>
+<a class="btn" id="tg" href="https://t.me/raqamli_savodxon" target="_blank" rel="noopener" hidden>Darslar uchun Telegram kanal</a>
+</main>
+<script>
+// Brauzer toʻsib boʻlmaydigan kombinatsiyalar (Ctrl+N, Alt+Tab, Win) oʻyinga kiritilmagan.
+const ALL = [["Nusxa olish","Ctrl+C"],["Qoʻyish","Ctrl+V"],["Kesib olish","Ctrl+X"],["Bekor qilish","Ctrl+Z"],["Bekor qilinganni qaytarish","Ctrl+Y"],["Hammasini belgilash","Ctrl+A"],["Saqlash","Ctrl+S"],["Chop etish","Ctrl+P"],["Matndan qidirish","Ctrl+F"],["Qator boshiga oʻtish","Home"],["Qator oxiriga oʻtish","End"],["Hujjat boshiga oʻtish","Ctrl+Home"],["Hujjat oxiriga oʻtish","Ctrl+End"],["Oʻngdagi belgini oʻchirish","Delete"],["Chapdagi belgini oʻchirish","Backspace"]];
+const $ = id => document.getElementById(id);
+let list = [], n = 0, score = 0, on = false, clean = true;
+function ask() {
+  if (n === list.length) {
+    on = false; $("q").textContent = `Natija: ${score} / ${list.length}`;
+    $("msg").textContent = "Xatosiz topilgan javoblar sanaldi.";
+    $("go").textContent = "Qayta oʻynash"; $("go").hidden = false; $("skip").hidden = true; $("tg").hidden = false; return;
+  }
+  clean = true; on = true; $("q").textContent = `${n + 1}/10. ${list[n][0]}`;
+}
+$("go").onclick = () => {
+  list = ALL.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]).slice(0, 10);
+  n = 0; score = 0; $("msg").textContent = ""; $("go").hidden = true; $("skip").hidden = false; $("tg").hidden = true; $("go").blur(); ask();
+};
+$("skip").onclick = () => { clean = false; $("msg").textContent = `Javob: ${list[n][1]}. Endi oʻzingiz bosing.`; $("skip").blur(); };
+document.addEventListener("keydown", e => {
+  if (!on) return;
+  e.preventDefault();
+  if (["Control","Shift","Alt","Meta"].includes(e.key) || e.repeat) return;
+  const key = e.code.startsWith("Key") ? e.code.slice(3) : e.key;
+  const pressed = (e.ctrlKey || e.metaKey ? "Ctrl+" : "") + (e.altKey ? "Alt+" : "") + (e.shiftKey ? "Shift+" : "") + key;
+  if (pressed === list[n][1]) {
+    if (clean) score++;
+    $("msg").textContent = `✓ Toʻgʻri: ${pressed}`; n++; ask();
+  } else { clean = false; $("msg").textContent = `✗ Siz ${pressed} bosdingiz. Yana urinib koʻring.`; }
+});
+</script>
+</body>
+</html>
